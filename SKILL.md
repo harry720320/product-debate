@@ -250,3 +250,14 @@ present a brief summary to the user.
   `<LANG>` in every agent prompt with the detected language (e.g. "Chinese"
   or "English"). This ensures the debate and all outputs match the user's
   language. Never pass `<LANG>` as a literal — always resolve it.
+
+## Edge cases and fallbacks
+
+| Scenario | What to do |
+|----------|------------|
+| TeamCreate fails (name conflict) | Append `-2` to team name and retry once. If still failing, skip TeamCreate and run agents as standalone (no shared task list). |
+| An Agent fails to spawn | Retry that agent once. If it fails again, proceed with the remaining agents. If only 1 agent remains, simulate the debate inline without a team. |
+| Debate stalls (no messages for 3+ minutes) | Send a nudge to the team-lead: "Round N has stalled. Please prompt the next speaker or end the debate if complete." |
+| prd_v1.md or debate_transcript.md missing | Ask the team-lead to regenerate the missing file. If the team-lead is gone, reconstruct the output from conversation history yourself. |
+| Product idea is a single vague sentence | Ask exactly one clarifying question: "To make the debate productive, can you add a few words on target users and business model?" Then proceed. |
+| User message mixes Chinese and English | Pick the dominant language (by character count) and use that for everything. Mention the choice to the user. |
