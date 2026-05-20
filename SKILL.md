@@ -206,9 +206,8 @@ blocks the flow.
 
 **After each round completes (DA challenge → PA response → TL ruling):**
 
-1. **Post a brief round summary** (1-3 lines) so the user can follow:
-   - What the DA challenged, how the PA responded, any pivot made
-   - Round number completed
+1. **Post a brief round summary** using this exact format:
+   > `[R{N}] {DA角度}: {挑战要点} → {PA回应} | pivot: {转向内容或无}`
 
 2. **Immediately tell the team-lead to proceed to the next round:**
    > "Round N complete. Proceed to round N+1."
