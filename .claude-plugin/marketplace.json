@@ -1,0 +1,17 @@
+{
+  "name": "product-debate-marketplace",
+  "description": "Interactive product debate skill — three-agent adversarial team that pressure-tests product ideas",
+  "owner": {
+    "name": "harry720320",
+    "url": "https://github.com/harry720320"
+  },
+  "plugins": [
+    {
+      "name": "product-debate",
+      "description": "Create an agent debate team to pressure-test and refine product ideas. Three agents (Team Lead, Devil's Advocate, Product Architect) debate up to 10 rounds, then produce a PRD and transcript. Use when you want to stress-test a product concept, review a business idea, or generate a PRD from adversarial discussion.",
+      "source": "./plugins/product-debate",
+      "category": "productivity",
+      "tags": ["product", "debate", "PRD", "brainstorming", "startup", "product-management"]
+    }
+  ]
+}

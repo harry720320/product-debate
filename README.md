@@ -44,6 +44,8 @@ claude plugin install product-debate@product-debate-marketplace
 claude reload-plugins
 ```
 
+Verify with `claude skills` — look for `product-debate` in the list.
+
 ### Method 2: Manual Install
 
 ```bash

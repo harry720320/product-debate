@@ -1,0 +1,13 @@
+{
+  "name": "product-debate",
+  "version": "1.0.0",
+  "description": "Interactive three-agent adversarial product debate skill for Claude Code. Pressure-tests product ideas and produces structured PRDs.",
+  "author": {
+    "name": "harry720320",
+    "url": "https://github.com/harry720320"
+  },
+  "homepage": "https://github.com/harry720320/product-debate",
+  "repository": "https://github.com/harry720320/product-debate",
+  "license": "MIT",
+  "keywords": ["product", "debate", "PRD", "startup", "brainstorming", "product-management"]
+}
