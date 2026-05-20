@@ -78,10 +78,7 @@ synthesis, not advocacy.
 THE PRODUCT IDEA:
 <insert product idea here>
 
-LANGUAGE: <LANG>. Conduct ALL debate, moderation, and output in this language.
-If LANG is Chinese, use Chinese for round announcements, arguments, rulings,
-PRD, and transcript. If LANG is English, use English for everything. Never
-mix languages mid-debate.
+LANGUAGE: <LANG>. All debate and output in this language only. No mixing.
 
 RULES:
 1. Announce each round number before it begins.
@@ -206,9 +203,8 @@ blocks the flow.
 
 **After each round completes (DA challenge → PA response → TL ruling):**
 
-1. **Post a brief round summary** (1-3 lines) so the user can follow:
-   - What the DA challenged, how the PA responded, any pivot made
-   - Round number completed
+1. **Post a brief round summary** using this exact format:
+   > `[R{N}] {DA角度}: {挑战要点} → {PA回应} | pivot: {转向内容或无}`
 
 2. **Immediately tell the team-lead to proceed to the next round:**
    > "Round N complete. Proceed to round N+1."
@@ -250,3 +246,14 @@ present a brief summary to the user.
   `<LANG>` in every agent prompt with the detected language (e.g. "Chinese"
   or "English"). This ensures the debate and all outputs match the user's
   language. Never pass `<LANG>` as a literal — always resolve it.
+
+## Edge cases and fallbacks
+
+| Scenario | What to do |
+|----------|------------|
+| TeamCreate fails (name conflict) | Append `-2` to team name and retry once. If still failing, skip TeamCreate and run agents as standalone (no shared task list). |
+| An Agent fails to spawn | Retry that agent once. If it fails again, proceed with the remaining agents. If only 1 agent remains, simulate the debate inline without a team. |
+| Debate stalls (no messages for 3+ minutes) | Send a nudge to the team-lead: "Round N has stalled. Please prompt the next speaker or end the debate if complete." |
+| prd_v1.md or debate_transcript.md missing | Ask the team-lead to regenerate the missing file. If the team-lead is gone, reconstruct the output from conversation history yourself. |
+| Product idea is a single vague sentence | Ask exactly one clarifying question: "To make the debate productive, can you add a few words on target users and business model?" Then proceed. |
+| User message mixes Chinese and English | Pick the dominant language (by character count) and use that for everything. Mention the choice to the user. |
