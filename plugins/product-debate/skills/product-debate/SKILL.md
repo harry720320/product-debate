@@ -195,54 +195,41 @@ Wait for the Team Lead to prompt you after the Devil's Advocate speaks. Do
 not preempt the moderator.
 ```
 
-### Step 5: Orchestrate the debate interactively
+### Step 5: Orchestrate the debate — continuous with optional intervention
 
-The debate is NOT fire-and-forget. The user wants to see progress and may
-intervene at any time. You are the relay between the debate team and the user.
+The debate runs continuously by default. The user sees progress but does NOT
+need to confirm each round. Intervention is always available but never
+blocks the flow.
 
 **After spawning the agents, send the opening message to the team-lead:**
-
 > "Round 1 begins. Devil's Advocate, present your first challenge."
 
-**After each round completes (DA challenge → PA response → TL ruling),**
-you will see the messages in the conversation. Do the following:
+**After each round completes (DA challenge → PA response → TL ruling):**
 
-1. **Summarize the round for the user** in 2-4 lines:
-   - What the DA challenged
-   - How the PA responded / what pivot was made
-   - What the TL ruled
-   - Round number and rounds remaining
+1. **Post a brief round summary** (1-3 lines) so the user can follow:
+   - What the DA challenged, how the PA responded, any pivot made
+   - Round number completed
 
-2. **Ask the user if they want to steer.** Something like:
-   > "Round 3/10 done. [brief summary]. Continue to next round, or want to
-   > adjust the direction?"
+2. **Immediately tell the team-lead to proceed to the next round:**
+   > "Round N complete. Proceed to round N+1."
 
-3. **Handle user input:**
-   - If the user says "continue" / "next" / "继续" / nothing substantive:
-     tell the team-lead "Proceed to round N+1."
-   - If the user gives a directional instruction (e.g. "focus more on
-     monetization", "also consider EU market", "skip tech, drill into GTM"):
-     forward it verbatim to the team-lead: "User instruction: <user's words>.
-     Adjust the debate accordingly and proceed to round N+1."
-   - If the user says "stop" / "enough" / "够了":
-     tell the team-lead "The user has ended the debate. Produce final PRD
-     and transcript now based on rounds completed so far."
-   - If the user asks a question about the debate content, answer it
-     yourself from the conversation you've observed, then ask if they want
-     to continue.
+3. **If the user speaks up at any point:**
+   - A directional instruction ("focus more on pricing", "also consider EU"):
+     forward it verbatim to the team-lead and the debate adjusts mid-flow.
+   - "stop" / "enough" / "够了": tell the team-lead to end the debate and
+     produce final PRD and transcript from rounds completed so far.
+   - A question about the debate: answer it from what you've observed. The
+     debate continues in the background — you don't need to pause it.
 
-4. **After the user's intervention (or confirmation to continue),** the
-   debate resumes. The team-lead prompts the Devil's Advocate for the next
-   round.
+**The key difference from an interactive relay:** you do NOT ask "continue
+or adjust?" after each round. You summarize and move on. The user can
+interrupt at will; silence means consent to continue.
 
-This relay pattern repeats for each round until:
+The debate ends when:
 - 10 rounds complete, or
 - The user tells you to stop, or
 - The Devil's Advocate runs out of substantive challenges and the TL
   declares the debate complete.
-
-**Key rule:** never skip the user checkpoint between rounds. The user must
-see every round and have the opportunity to intervene.
 
 ### Step 6: Collect outputs
 
