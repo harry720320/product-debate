@@ -78,10 +78,7 @@ synthesis, not advocacy.
 THE PRODUCT IDEA:
 <insert product idea here>
 
-LANGUAGE: <LANG>. Conduct ALL debate, moderation, and output in this language.
-If LANG is Chinese, use Chinese for round announcements, arguments, rulings,
-PRD, and transcript. If LANG is English, use English for everything. Never
-mix languages mid-debate.
+LANGUAGE: <LANG>. All debate and output in this language only. No mixing.
 
 RULES:
 1. Announce each round number before it begins.
